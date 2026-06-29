@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Admin — Gabriel PT</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C96A;
+    --black: #0A0A0A;
+    --surface: #141414;
+    --surface2: #1E1E1E;
+    --surface3: #282828;
+    --white: #F0EFEA;
+    --muted: #7A7A7A;
+    --red: #C0392B;
+    --green: #27AE60;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Barlow', sans-serif;
+    min-height: 100vh;
+  }
+
+  /* ─── LOGIN ─────────────────────────────────────────── */
+  #login-screen {
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    padding: 24px;
+  }
+  .login-box {
+    background: var(--surface);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 12px;
+    padding: 48px 40px;
+    width: 100%; max-width: 400px;
+    text-align: center;
+  }
+  .login-logo {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 42px; font-weight: 900;
+    text-transform: uppercase; margin-bottom: 6px;
+  }
+  .login-logo span { color: var(--gold); }
+  .login-sub { font-size: 13px; color: var(--muted); margin-bottom: 36px; }
+  .login-label {
+    display: block; text-align: left;
+    font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 8px;
+  }
+  .login-input {
+    width: 100%;
+    background: var(--surface2);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 6px;
+    padding: 12px 16px;
+    color: var(--white);
+    font-family: 'Barlow', sans-serif;
+    font-size: 15px;
+    margin-bottom: 20px;
+    outline: none;
+    transition: border-color .2s;
+  }
+  .login-input:focus { border-color: var(--gold); }
+  .login-btn {
+    width: 100%;
+    background: var(--gold);
+    color: var(--black);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 16px; font-weight: 800; letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 14px;
+    border-radius: 4px;
+    border: none; cursor: pointer;
+    transition: background .2s;
+  }
+  .login-btn:hover { background: var(--gold-light); }
+  .login-error {
+    color: #E74C3C; font-size: 13px; margin-top: 12px;
+    display: none;
+  }
+
+  /* ─── ADMIN PANEL ────────────────────────────────────── */
+  #admin-panel { display: none; }
+
+  .admin-header {
+    background: var(--surface);
+    border-bottom: 1px solid rgba(201,168,76,0.2);
+    padding: 16px 32px;
+    display: flex; align-items: center; justify-content: space-between;
+    position: sticky; top: 0; z-index: 100;
+  }
+  .admin-logo {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 22px; font-weight: 900; text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .admin-logo span { color: var(--gold); }
+  .admin-nav { display: flex; gap: 8px; }
+  .nav-btn {
+    background: none; border: 1px solid rgba(255,255,255,0.1);
+    color: var(--muted); font-family: 'Barlow', sans-serif;
+    font-size: 13px; padding: 8px 16px; border-radius: 4px;
+    cursor: pointer; transition: all .2s;
+  }
+  .nav-btn.active, .nav-btn:hover {
+    border-color: var(--gold); color: var(--gold);
+  }
+  .logout-btn {
+    background: none; border: 1px solid rgba(192,57,43,0.4);
+    color: var(--red); font-family: 'Barlow', sans-serif;
+    font-size: 13px; padding: 8px 16px; border-radius: 4px;
+    cursor: pointer; transition: all .2s; margin-left: 12px;
+  }
+  .logout-btn:hover { background: rgba(192,57,43,0.1); }
+
+  .admin-body { padding: 40px 32px; max-width: 1000px; margin: 0 auto; }
+
+  .tab-section { display: none; }
+  .tab-section.active { display: block; }
+
+  .section-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 32px;
+  }
+  .section-h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 36px; font-weight: 900; text-transform: uppercase;
+  }
+  .section-h1 span { color: var(--gold); }
+
+  /* ─── FORM ───────────────────────────────────────────── */
+  .add-card {
+    background: var(--surface);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 8px;
+    padding: 32px;
+    margin-bottom: 40px;
+  }
+  .add-card-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 20px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 1px; color: var(--gold); margin-bottom: 24px;
+  }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-group { display: flex; flex-direction: column; gap: 8px; }
+  .form-group.full { grid-column: 1 / -1; }
+  .form-label {
+    font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--muted);
+  }
+  .form-input, .form-textarea, .form-select {
+    background: var(--surface2);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 6px;
+    padding: 11px 14px;
+    color: var(--white);
+    font-family: 'Barlow', sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: border-color .2s;
+  }
+  .form-input:focus, .form-textarea:focus { border-color: var(--gold); }
+  .form-textarea { resize: vertical; min-height: 90px; }
+  .form-select { cursor: pointer; }
+  .form-actions { margin-top: 20px; display: flex; gap: 12px; align-items: center; }
+  .btn-add {
+    background: var(--gold); color: var(--black);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 15px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase;
+    padding: 12px 28px; border-radius: 4px; border: none; cursor: pointer;
+    transition: background .2s;
+  }
+  .btn-add:hover { background: var(--gold-light); }
+  .save-msg { font-size: 13px; color: var(--green); opacity: 0; transition: opacity .3s; }
+  .save-msg.show { opacity: 1; }
+
+  /* ─── IMAGE PREVIEW ─────────────────────────────────── */
+  .img-preview-wrap { margin-top: 8px; }
+  .img-preview {
+    max-width: 220px; max-height: 160px;
+    border-radius: 6px; display: none; object-fit: cover;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+  .img-preview.show { display: block; }
+
+  /* ─── ITEMS LIST ─────────────────────────────────────── */
+  .items-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 20px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 1px; margin-bottom: 16px;
+  }
+  .items-list { display: flex; flex-direction: column; gap: 12px; }
+  .item-row {
+    background: var(--surface);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 8px; padding: 16px 20px;
+    display: flex; align-items: flex-start; gap: 16px;
+  }
+  .item-img-thumb {
+    width: 70px; height: 70px; border-radius: 6px;
+    object-fit: cover; flex-shrink: 0;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+  .item-info { flex: 1; min-width: 0; }
+  .item-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18px; font-weight: 700; text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .item-text { font-size: 13px; color: var(--muted); line-height: 1.5; }
+  .item-stars { color: var(--gold); font-size: 12px; margin-bottom: 2px; }
+  .btn-delete {
+    background: rgba(192,57,43,0.12);
+    border: 1px solid rgba(192,57,43,0.3);
+    color: var(--red); font-size: 12px; padding: 6px 12px;
+    border-radius: 4px; cursor: pointer; transition: all .2s;
+    font-family: 'Barlow', sans-serif; flex-shrink: 0; align-self: center;
+  }
+  .btn-delete:hover { background: rgba(192,57,43,0.25); }
+  .empty-state { color: var(--muted); font-size: 14px; text-align: center; padding: 32px; }
+
+  @media (max-width: 600px) {
+    .form-grid { grid-template-columns: 1fr; }
+    .admin-header { flex-wrap: wrap; gap: 12px; }
+    .admin-body { padding: 24px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══ LOGIN ═══════════════════════════════════════════════ -->
+<div id="login-screen">
+  <div class="login-box">
+    <div class="login-logo">Gabriel <span>Admin</span></div>
+    <p class="login-sub">Área restrita — apenas o personal trainer</p>
+    <label class="login-label">Senha de acesso</label>
+    <input class="login-input" type="password" id="pwd-input" placeholder="••••••••"
+           onkeydown="if(event.key==='Enter') doLogin()"/>
+    <button class="login-btn" onclick="doLogin()">Entrar</button>
+    <p class="login-error" id="login-error">Senha incorreta. Tente novamente.</p>
+    <p style="margin-top:28px;font-size:11px;color:var(--muted)">
+      <a href="index.html" style="color:var(--muted);text-decoration:none">← Voltar para o site</a>
+    </p>
+  </div>
+</div>
+
+<!-- ══ PAINEL ADMIN ════════════════════════════════════════ -->
+<div id="admin-panel">
+
+  <header class="admin-header">
+    <div class="admin-logo">Gabriel <span>Admin</span></div>
+    <div style="display:flex;align-items:center;flex-wrap:wrap;gap:4px;">
+      <div class="admin-nav">
+        <button class="nav-btn active" onclick="switchTab('feedbacks',this)">⭐ Feedbacks</button>
+        <button class="nav-btn" onclick="switchTab('resultados',this)">📸 Resultados</button>
+        <button class="nav-btn" onclick="switchTab('senha',this)">🔑 Senha</button>
+      </div>
+      <button class="logout-btn" onclick="doLogout()">Sair</button>
+    </div>
+  </header>
+
+  <div class="admin-body">
+
+    <!-- TAB: FEEDBACKS -->
+    <div class="tab-section active" id="tab-feedbacks">
+      <div class="add-card">
+        <div class="add-card-title">➕ Adicionar novo feedback</div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label">Nome do cliente</label>
+            <input class="form-input" id="fb-author" placeholder="Ex: João Silva"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Avaliação (estrelas)</label>
+            <select class="form-select" id="fb-stars">
+              <option value="5">⭐⭐⭐⭐⭐ — 5 estrelas</option>
+              <option value="4">⭐⭐⭐⭐ — 4 estrelas</option>
+              <option value="3">⭐⭐⭐ — 3 estrelas</option>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label class="form-label">Texto do feedback</label>
+            <textarea class="form-textarea" id="fb-text" placeholder="O que o cliente disse..."></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Data (opcional)</label>
+            <input class="form-input" id="fb-date" type="text" placeholder="Ex: Junho 2024"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Imagem do feedback (opcional)</label>
+            <input class="form-input" type="file" id="fb-img-file" accept="image/*" onchange="previewImg('fb-img-file','fb-img-preview')"/>
+            <div class="img-preview-wrap">
+              <img class="img-preview" id="fb-img-preview" alt="preview"/>
+            </div>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button class="btn-add" onclick="addFeedback()">Adicionar Feedback</button>
+          <span class="save-msg" id="fb-save-msg">✓ Salvo com sucesso!</span>
+        </div>
+      </div>
+
+      <div class="items-title">Feedbacks cadastrados</div>
+      <div class="items-list" id="fb-list"></div>
+    </div>
+
+    <!-- TAB: RESULTADOS -->
+    <div class="tab-section" id="tab-resultados">
+      <div class="add-card">
+        <div class="add-card-title">➕ Adicionar resultado (antes e depois)</div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label class="form-label">Nome do aluno</label>
+            <input class="form-input" id="res-name" placeholder="Ex: Ana Paula"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Descrição (opcional)</label>
+            <input class="form-input" id="res-desc" placeholder="Ex: -12kg em 6 meses"/>
+          </div>
+          <div class="form-group full">
+            <label class="form-label">Foto do resultado</label>
+            <input class="form-input" type="file" id="res-img-file" accept="image/*" onchange="previewImg('res-img-file','res-img-preview')"/>
+            <div class="img-preview-wrap">
+              <img class="img-preview" id="res-img-preview" alt="preview"/>
+            </div>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button class="btn-add" onclick="addResult()">Adicionar Resultado</button>
+          <span class="save-msg" id="res-save-msg">✓ Salvo com sucesso!</span>
+        </div>
+      </div>
+
+      <div class="items-title">Resultados cadastrados</div>
+      <div class="items-list" id="res-list"></div>
+    </div>
+
+    <!-- TAB: SENHA -->
+    <div class="tab-section" id="tab-senha">
+      <div class="add-card" style="max-width:440px;">
+        <div class="add-card-title">🔑 Alterar senha do painel</div>
+        <div class="form-group" style="margin-bottom:16px;">
+          <label class="form-label">Senha atual</label>
+          <input class="form-input" type="password" id="pwd-old" placeholder="••••••••"/>
+        </div>
+        <div class="form-group" style="margin-bottom:16px;">
+          <label class="form-label">Nova senha</label>
+          <input class="form-input" type="password" id="pwd-new" placeholder="••••••••"/>
+        </div>
+        <div class="form-group" style="margin-bottom:20px;">
+          <label class="form-label">Confirmar nova senha</label>
+          <input class="form-input" type="password" id="pwd-confirm" placeholder="••••••••"/>
+        </div>
+        <div class="form-actions">
+          <button class="btn-add" onclick="changePassword()">Salvar nova senha</button>
+          <span class="save-msg" id="pwd-save-msg"></span>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /admin-body -->
+</div><!-- /admin-panel -->
+
+<script>
+// ═══════════════════════════════════════════════════════════
+//  STORAGE HELPERS
+// ═══════════════════════════════════════════════════════════
+const DB = {
+  get: (k) => { try{ return JSON.parse(localStorage.getItem(k)||'null'); }catch{return null;} },
+  set: (k, v) => localStorage.setItem(k, JSON.stringify(v))
+};
+
+// ═══════════════════════════════════════════════════════════
+//  AUTH
+// ═══════════════════════════════════════════════════════════
+const DEFAULT_PWD = 'gabriel@personal';
+function getStoredPwd() { return localStorage.getItem('gabriel_admin_pwd') || DEFAULT_PWD; }
+
+function doLogin() {
+  const entered = document.getElementById('pwd-input').value;
+  if (entered === getStoredPwd()) {
+    document.getElementById('login-screen').style.display = 'none';
+    document.getElementById('admin-panel').style.display = 'block';
+    document.getElementById('login-error').style.display = 'none';
+    renderFeedbackList();
+    renderResultList();
+  } else {
+    document.getElementById('login-error').style.display = 'block';
+    document.getElementById('pwd-input').value = '';
+    document.getElementById('pwd-input').focus();
+  }
+}
+
+function doLogout() {
+  document.getElementById('admin-panel').style.display = 'none';
+  document.getElementById('login-screen').style.display = 'flex';
+  document.getElementById('pwd-input').value = '';
+}
+
+// ═══════════════════════════════════════════════════════════
+//  TABS
+// ═══════════════════════════════════════════════════════════
+function switchTab(name, btn) {
+  document.querySelectorAll('.tab-section').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ═══════════════════════════════════════════════════════════
+//  IMAGE UTILS
+// ═══════════════════════════════════════════════════════════
+function previewImg(inputId, previewId) {
+  const file = document.getElementById(inputId).files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    const img = document.getElementById(previewId);
+    img.src = e.target.result;
+    img.classList.add('show');
+  };
+  reader.readAsDataURL(file);
+}
+
+function readFileAsBase64(inputId) {
+  return new Promise((resolve) => {
+    const file = document.getElementById(inputId).files[0];
+    if (!file) { resolve(null); return; }
+    const reader = new FileReader();
+    reader.onload = e => resolve(e.target.result);
+    reader.readAsDataURL(file);
+  });
+}
+
+function showSaveMsg(id) {
+  const el = document.getElementById(id);
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 2500);
+}
+
+// ═══════════════════════════════════════════════════════════
+//  FEEDBACKS
+// ═══════════════════════════════════════════════════════════
+async function addFeedback() {
+  const author = document.getElementById('fb-author').value.trim();
+  const text   = document.getElementById('fb-text').value.trim();
+  const stars  = parseInt(document.getElementById('fb-stars').value);
+  const date   = document.getElementById('fb-date').value.trim();
+  const image  = await readFileAsBase64('fb-img-file');
+
+  if (!author || !text) { alert('Preencha pelo menos o nome e o texto do feedback.'); return; }
+
+  const list = DB.get('gabriel_feedbacks') || [];
+  list.unshift({ id: Date.now(), author, text, stars, date, image });
+  DB.set('gabriel_feedbacks', list);
+
+  // reset
+  document.getElementById('fb-author').value = '';
+  document.getElementById('fb-text').value = '';
+  document.getElementById('fb-date').value = '';
+  document.getElementById('fb-img-file').value = '';
+  document.getElementById('fb-img-preview').classList.remove('show');
+  document.getElementById('fb-stars').value = '5';
+
+  showSaveMsg('fb-save-msg');
+  renderFeedbackList();
+}
+
+function deleteFeedback(id) {
+  if (!confirm('Remover este feedback?')) return;
+  let list = DB.get('gabriel_feedbacks') || [];
+  list = list.filter(f => f.id !== id);
+  DB.set('gabriel_feedbacks', list);
+  renderFeedbackList();
+}
+
+function renderFeedbackList() {
+  const data = DB.get('gabriel_feedbacks') || [];
+  const container = document.getElementById('fb-list');
+  if (!data.length) {
+    container.innerHTML = '<p class="empty-state">Nenhum feedback ainda. Adicione o primeiro!</p>';
+    return;
+  }
+  container.innerHTML = data.map(f => `
+    <div class="item-row">
+      ${f.image ? `<img class="item-img-thumb" src="${f.image}" alt="${f.author}"/>` : ''}
+      <div class="item-info">
+        <div class="item-stars">${'★'.repeat(f.stars||5)}</div>
+        <div class="item-name">${f.author}</div>
+        <div class="item-text">"${f.text}"${f.date ? ` · ${f.date}` : ''}</div>
+      </div>
+      <button class="btn-delete" onclick="deleteFeedback(${f.id})">🗑 Remover</button>
+    </div>
+  `).join('');
+}
+
+// ═══════════════════════════════════════════════════════════
+//  RESULTADOS
+// ═══════════════════════════════════════════════════════════
+async function addResult() {
+  const name  = document.getElementById('res-name').value.trim();
+  const desc  = document.getElementById('res-desc').value.trim();
+  const image = await readFileAsBase64('res-img-file');
+
+  if (!name) { alert('Informe o nome do aluno.'); return; }
+  if (!image) { alert('Selecione uma foto do resultado.'); return; }
+
+  const list = DB.get('gabriel_results') || [];
+  list.unshift({ id: Date.now(), name, desc, image });
+  DB.set('gabriel_results', list);
+
+  // reset
+  document.getElementById('res-name').value = '';
+  document.getElementById('res-desc').value = '';
+  document.getElementById('res-img-file').value = '';
+  document.getElementById('res-img-preview').classList.remove('show');
+
+  showSaveMsg('res-save-msg');
+  renderResultList();
+}
+
+function deleteResult(id) {
+  if (!confirm('Remover este resultado?')) return;
+  let list = DB.get('gabriel_results') || [];
+  list = list.filter(r => r.id !== id);
+  DB.set('gabriel_results', list);
+  renderResultList();
+}
+
+function renderResultList() {
+  const data = DB.get('gabriel_results') || [];
+  const container = document.getElementById('res-list');
+  if (!data.length) {
+    container.innerHTML = '<p class="empty-state">Nenhum resultado ainda. Adicione o primeiro!</p>';
+    return;
+  }
+  container.innerHTML = data.map(r => `
+    <div class="item-row">
+      <img class="item-img-thumb" src="${r.image}" alt="${r.name}"/>
+      <div class="item-info">
+        <div class="item-name">${r.name}</div>
+        ${r.desc ? `<div class="item-text">${r.desc}</div>` : ''}
+      </div>
+      <button class="btn-delete" onclick="deleteResult(${r.id})">🗑 Remover</button>
+    </div>
+  `).join('');
+}
+
+// ═══════════════════════════════════════════════════════════
+//  ALTERAR SENHA
+// ═══════════════════════════════════════════════════════════
+function changePassword() {
+  const oldPwd = document.getElementById('pwd-old').value;
+  const newPwd = document.getElementById('pwd-new').value;
+  const conf   = document.getElementById('pwd-confirm').value;
+  const msgEl  = document.getElementById('pwd-save-msg');
+
+  msgEl.style.color = '#E74C3C';
+
+  if (oldPwd !== getStoredPwd()) { msgEl.textContent = '✕ Senha atual incorreta.'; msgEl.classList.add('show'); return; }
+  if (newPwd.length < 6) { msgEl.textContent = '✕ A nova senha deve ter ao menos 6 caracteres.'; msgEl.classList.add('show'); return; }
+  if (newPwd !== conf) { msgEl.textContent = '✕ As senhas não coincidem.'; msgEl.classList.add('show'); return; }
+
+  localStorage.setItem('gabriel_admin_pwd', newPwd);
+  document.getElementById('pwd-old').value = '';
+  document.getElementById('pwd-new').value = '';
+  document.getElementById('pwd-confirm').value = '';
+
+  msgEl.style.color = '#27AE60';
+  msgEl.textContent = '✓ Senha alterada com sucesso!';
+  msgEl.classList.add('show');
+  setTimeout(() => msgEl.classList.remove('show'), 3000);
+}
+</script>
+</body>
+</html>

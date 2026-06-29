@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Gabriel Personal Trainer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C96A;
+    --black: #0A0A0A;
+    --surface: #141414;
+    --surface2: #1E1E1E;
+    --surface3: #282828;
+    --white: #F0EFEA;
+    --muted: #7A7A7A;
+    --red: #8B2020;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Barlow', sans-serif;
+    font-weight: 400;
+    overflow-x: hidden;
+  }
+
+  /* ─── HERO ─────────────────────────────────────────── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 24px 40px;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(201,168,76,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-grid-bg {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+  }
+  .hero-tag {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid rgba(201,168,76,0.3);
+    padding: 6px 16px;
+    border-radius: 2px;
+    margin-bottom: 28px;
+    display: inline-block;
+  }
+  .hero-welcome {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(52px, 12vw, 110px);
+    font-weight: 900;
+    line-height: 0.92;
+    text-transform: uppercase;
+    letter-spacing: -1px;
+    margin-bottom: 8px;
+  }
+  .hero-welcome .line1 { color: var(--white); display: block; }
+  .hero-welcome .line2 {
+    color: transparent;
+    -webkit-text-stroke: 1.5px var(--gold);
+    display: block;
+  }
+  .hero-sub {
+    font-size: clamp(14px, 3vw, 18px);
+    color: var(--muted);
+    font-weight: 300;
+    max-width: 420px;
+    margin: 20px auto 40px;
+    line-height: 1.6;
+  }
+
+  /* Reps bar animation */
+  .rep-bars {
+    display: flex; gap: 6px; align-items: flex-end;
+    height: 36px; margin-bottom: 48px;
+  }
+  .rep-bar {
+    width: 10px; border-radius: 3px 3px 0 0;
+    background: var(--gold);
+    animation: pump 1.4s ease-in-out infinite;
+    transform-origin: bottom;
+  }
+  .rep-bar:nth-child(1){height:40%;animation-delay:0s;}
+  .rep-bar:nth-child(2){height:65%;animation-delay:.1s;}
+  .rep-bar:nth-child(3){height:85%;animation-delay:.2s;}
+  .rep-bar:nth-child(4){height:100%;animation-delay:.3s;}
+  .rep-bar:nth-child(5){height:80%;animation-delay:.4s;}
+  .rep-bar:nth-child(6){height:55%;animation-delay:.5s;}
+  .rep-bar:nth-child(7){height:35%;animation-delay:.6s;}
+  @keyframes pump {
+    0%,100%{opacity:.35;transform:scaleY(0.7);}
+    50%{opacity:1;transform:scaleY(1);}
+  }
+
+  /* ─── ABOUT ─────────────────────────────────────────── */
+  .about {
+    background: var(--surface);
+    padding: 72px 24px;
+    position: relative;
+  }
+  .about::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+  .about-inner {
+    max-width: 720px; margin: 0 auto;
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+    gap: 24px;
+  }
+  .section-eyebrow {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px; font-weight: 700; letter-spacing: 4px;
+    text-transform: uppercase; color: var(--gold);
+  }
+  .about-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(38px, 8vw, 64px);
+    font-weight: 900; text-transform: uppercase;
+    line-height: 1; letter-spacing: -0.5px;
+  }
+  .about-name span { color: var(--gold); }
+  .about-text {
+    font-size: 16px; line-height: 1.8; color: #B0AFA9;
+    font-weight: 300; max-width: 600px;
+  }
+  .about-stats {
+    display: flex; gap: 32px; flex-wrap: wrap; justify-content: center;
+    margin-top: 8px;
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 42px; font-weight: 900; color: var(--gold);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--muted); margin-top: 4px;
+  }
+
+  /* ─── NAV CARDS ─────────────────────────────────────── */
+  .nav-section {
+    padding: 64px 24px 80px;
+    background: var(--black);
+  }
+  .nav-section .section-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(28px, 6vw, 48px);
+    font-weight: 800; text-transform: uppercase;
+    text-align: center; margin-bottom: 48px;
+    letter-spacing: -0.5px;
+  }
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 16px; max-width: 1100px; margin: 0 auto;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 8px;
+    padding: 32px 28px;
+    cursor: pointer;
+    transition: border-color .25s, background .25s, transform .2s;
+    display: flex; flex-direction: column; gap: 12px;
+    position: relative; overflow: hidden;
+    text-decoration: none; color: inherit;
+  }
+  .card::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0;
+    width: 0; height: 2px;
+    background: var(--gold);
+    transition: width .3s;
+  }
+  .card:hover { border-color: rgba(201,168,76,0.35); background: var(--surface2); transform: translateY(-3px); }
+  .card:hover::after { width: 100%; }
+  .card-icon { font-size: 28px; line-height: 1; }
+  .card-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 22px; font-weight: 800; text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .card-desc { font-size: 13px; color: var(--muted); line-height: 1.6; }
+  .card-arrow {
+    margin-top: auto; align-self: flex-end;
+    font-size: 20px; color: var(--gold); opacity: 0;
+    transition: opacity .2s, transform .2s;
+    transform: translateX(-8px);
+  }
+  .card:hover .card-arrow { opacity: 1; transform: translateX(0); }
+
+  /* ─── MODAL OVERLAY ─────────────────────────────────── */
+  .modal-overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.92);
+    backdrop-filter: blur(4px);
+    z-index: 1000;
+    display: flex; align-items: center; justify-content: center;
+    padding: 24px;
+    opacity: 0; pointer-events: none;
+    transition: opacity .25s;
+  }
+  .modal-overlay.open { opacity: 1; pointer-events: all; }
+  .modal {
+    background: var(--surface);
+    border: 1px solid rgba(201,168,76,0.25);
+    border-radius: 10px;
+    max-width: 680px; width: 100%;
+    max-height: 90vh; overflow-y: auto;
+    padding: 48px 40px;
+    position: relative;
+    transform: translateY(20px);
+    transition: transform .3s;
+  }
+  .modal-overlay.open .modal { transform: translateY(0); }
+  .modal-close {
+    position: absolute; top: 16px; right: 20px;
+    background: none; border: none; color: var(--muted);
+    font-size: 24px; cursor: pointer; transition: color .2s;
+    font-family: 'Barlow', sans-serif; font-weight: 300;
+    line-height: 1; padding: 4px;
+  }
+  .modal-close:hover { color: var(--white); }
+  .modal-eyebrow { font-family: 'Barlow Condensed', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
+  .modal-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(32px, 6vw, 52px);
+    font-weight: 900; text-transform: uppercase;
+    line-height: 1; margin-bottom: 24px;
+  }
+  .modal-body { font-size: 15px; color: #B0AFA9; line-height: 1.8; }
+  .modal-body p { margin-bottom: 16px; }
+  .modal-divider { height: 1px; background: rgba(255,255,255,0.08); margin: 28px 0; }
+
+  /* ─── CTA BUTTON ─────────────────────────────────────── */
+  .btn-cta {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--gold);
+    color: var(--black);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 16px; font-weight: 800; letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 14px 32px;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: background .2s, transform .15s;
+    border: none; cursor: pointer;
+  }
+  .btn-cta:hover { background: var(--gold-light); transform: scale(1.02); }
+
+  /* ─── FEEDBACKS GALLERY ─────────────────────────────── */
+  .feedbacks-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px; margin-top: 8px;
+  }
+  .feedback-card {
+    background: var(--surface2);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 8px; padding: 24px 20px;
+  }
+  .feedback-stars { color: var(--gold); font-size: 14px; margin-bottom: 10px; letter-spacing: 2px; }
+  .feedback-text { font-size: 14px; color: #B0AFA9; line-height: 1.7; font-style: italic; margin-bottom: 14px; }
+  .feedback-author { font-family: 'Barlow Condensed', sans-serif; font-size: 15px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+  .feedback-date { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .no-feedbacks { color: var(--muted); font-size: 15px; text-align: center; padding: 40px 0; }
+  .feedback-img {
+    width: 100%; border-radius: 6px; margin-bottom: 12px;
+    object-fit: cover; max-height: 200px;
+  }
+
+  /* ─── RESULTS GALLERY ───────────────────────────────── */
+  .results-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 16px; margin-top: 8px;
+  }
+  .result-card {
+    background: var(--surface2);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 8px; overflow: hidden;
+  }
+  .result-img {
+    width: 100%; display: block;
+    object-fit: cover; aspect-ratio: 4/5;
+  }
+  .result-caption {
+    padding: 14px 16px;
+    font-size: 13px; color: var(--muted);
+  }
+  .result-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 16px; font-weight: 700; text-transform: uppercase;
+    color: var(--white); margin-bottom: 3px;
+  }
+  .no-results { color: var(--muted); font-size: 15px; text-align: center; padding: 40px 0; }
+
+  /* ─── CONTACT ───────────────────────────────────────── */
+  .contact-block {
+    display: flex; flex-direction: column; align-items: center;
+    gap: 20px; text-align: center; padding: 16px 0;
+  }
+  .contact-icon { font-size: 48px; }
+  .contact-text { font-size: 16px; color: #B0AFA9; line-height: 1.7; }
+  .whats-link {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: #25D366;
+    color: #fff;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18px; font-weight: 800; letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 16px 36px;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: filter .2s;
+  }
+  .whats-link:hover { filter: brightness(1.1); }
+
+  /* ─── FOOTER ─────────────────────────────────────────── */
+  footer {
+    background: var(--surface);
+    border-top: 1px solid rgba(255,255,255,0.05);
+    padding: 32px 24px;
+    text-align: center;
+  }
+  footer p { font-size: 12px; color: var(--muted); }
+  .footer-admin-link {
+    display: inline-block; margin-top: 8px;
+    font-size: 11px; color: rgba(255,255,255,0.12);
+    text-decoration: none; letter-spacing: 2px;
+    transition: color .2s;
+  }
+  .footer-admin-link:hover { color: var(--muted); }
+
+  /* ─── RESPONSIVE ─────────────────────────────────────── */
+  @media (max-width: 600px) {
+    .modal { padding: 36px 24px; }
+    .about-stats { gap: 24px; }
+    .cards-grid { grid-template-columns: 1fr; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rep-bar { animation: none; opacity: .6; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══ HERO ══════════════════════════════════════════════ -->
+<section class="hero">
+  <div class="hero-grid-bg"></div>
+  <span class="hero-tag">⚡ Personal Trainer • CREF Registrado</span>
+  <h1 class="hero-welcome">
+    <span class="line1">Seja muito</span>
+    <span class="line2">Bem-vindo!</span>
+  </h1>
+  <p class="hero-sub">Você deu o primeiro passo. Agora é hora de transformar seu corpo com método, ciência e dedicação.</p>
+  <div class="rep-bars" aria-hidden="true">
+    <div class="rep-bar"></div><div class="rep-bar"></div><div class="rep-bar"></div>
+    <div class="rep-bar"></div><div class="rep-bar"></div><div class="rep-bar"></div>
+    <div class="rep-bar"></div>
+  </div>
+</section>
+
+<!-- ══ SOBRE ══════════════════════════════════════════════ -->
+<section class="about">
+  <div class="about-inner">
+    <span class="section-eyebrow">Quem sou eu</span>
+    <h2 class="about-name">Gabriel <span>Personal</span></h2>
+    <p class="about-text">
+      Olá, meu nome é Gabriel, sou personal trainer há 8 anos, profissional de educação física especializado em planejar e acompanhar treinos personalizados, ajudando cada aluno a alcançar seus objetivos com segurança, técnica e motivação, respeitando suas necessidades e nível de condicionamento físico.
+    </p>
+    <div class="about-stats">
+      <div class="stat">
+        <div class="stat-num">8+</div>
+        <div class="stat-label">Anos de experiência</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Treinos personalizados</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CARDS DE NAVEGAÇÃO ══════════════════════════════════ -->
+<section class="nav-section">
+  <h2 class="section-title">Como posso <span style="color:var(--gold)">te ajudar?</span></h2>
+  <div class="cards-grid">
+
+    <a class="card" onclick="openModal('feedbacks')" href="javascript:void(0)">
+      <div class="card-icon">⭐</div>
+      <div class="card-title">Feedbacks</div>
+      <div class="card-desc">O que meus alunos dizem sobre os resultados alcançados.</div>
+      <div class="card-arrow">→</div>
+    </a>
+
+    <a class="card" onclick="openModal('online')" href="javascript:void(0)">
+      <div class="card-icon">💻</div>
+      <div class="card-title">Consultoria Online</div>
+      <div class="card-desc">Treinos planejados para você, de onde estiver, com acompanhamento contínuo.</div>
+      <div class="card-arrow">→</div>
+    </a>
+
+    <a class="card" onclick="openModal('presencial')" href="javascript:void(0)">
+      <div class="card-icon">🏋️</div>
+      <div class="card-title">Consultoria Presencial</div>
+      <div class="card-desc">Acompanhamento ao vivo, com correção de execução e planejamento individual.</div>
+      <div class="card-arrow">→</div>
+    </a>
+
+    <a class="card" onclick="openModal('resultados')" href="javascript:void(0)">
+      <div class="card-icon">📸</div>
+      <div class="card-title">Resultados</div>
+      <div class="card-desc">Transformações reais. Fotos de antes e depois dos meus alunos.</div>
+      <div class="card-arrow">→</div>
+    </a>
+
+    <a class="card" onclick="openModal('contato')" href="javascript:void(0)">
+      <div class="card-icon">📲</div>
+      <div class="card-title">Contato</div>
+      <div class="card-desc">Fale diretamente comigo pelo WhatsApp.</div>
+      <div class="card-arrow">→</div>
+    </a>
+
+  </div>
+</section>
+
+<!-- ══ FOOTER ══════════════════════════════════════════════ -->
+<footer>
+  <p>© 2024 Gabriel Personal Trainer — Todos os direitos reservados</p>
+  <a href="admin.html" class="footer-admin-link">admin</a>
+</footer>
+
+<!-- ══ MODAIS ══════════════════════════════════════════════ -->
+
+<!-- FEEDBACKS -->
+<div class="modal-overlay" id="modal-feedbacks">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('feedbacks')">✕</button>
+    <div class="modal-eyebrow">O que dizem sobre mim</div>
+    <h2 class="modal-title">Feedbacks</h2>
+    <div class="modal-divider"></div>
+    <div class="feedbacks-grid" id="feedbacks-container">
+      <p class="no-feedbacks">Carregando feedbacks...</p>
+    </div>
+  </div>
+</div>
+
+<!-- CONSULTORIA ONLINE -->
+<div class="modal-overlay" id="modal-online">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('online')">✕</button>
+    <div class="modal-eyebrow">Para quem treina em qualquer lugar</div>
+    <h2 class="modal-title">Consultoria Online</h2>
+    <div class="modal-divider"></div>
+    <div class="modal-body">
+      <p>
+        Um acompanhamento personalizado, com treinos planejados de acordo com seus objetivos, nível de condicionamento e rotina. Você recebe orientações, ajustes no programa de treino e suporte contínuo, podendo treinar de onde estiver com mais praticidade e flexibilidade.
+      </p>
+    </div>
+    <div class="modal-divider"></div>
+    <a class="btn-cta"
+       href="https://wa.me/5518997993412?text=Ol%C3%A1%2C%20vim%20pelo%20instagram%20e%20tenho%20interesse%20na%20consultoria%20online"
+       target="_blank" rel="noopener">
+      💬 Tenho interesse
+    </a>
+  </div>
+</div>
+
+<!-- CONSULTORIA PRESENCIAL -->
+<div class="modal-overlay" id="modal-presencial">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('presencial')">✕</button>
+    <div class="modal-eyebrow">Treino com acompanhamento ao vivo</div>
+    <h2 class="modal-title">Consultoria Presencial</h2>
+    <div class="modal-divider"></div>
+    <div class="modal-body">
+      <p>
+        Acompanhamento individual durante os treinos, com orientação em tempo real, correção da execução dos exercícios, ajustes imediatos e um planejamento personalizado para garantir mais segurança, eficiência e melhores resultados.
+      </p>
+    </div>
+    <div class="modal-divider"></div>
+    <a class="btn-cta"
+       href="https://wa.me/5518997993412?text=Ol%C3%A1%2C%20vim%20pelo%20instagram%20e%20tenho%20interesse%20na%20consultoria%20presencial"
+       target="_blank" rel="noopener">
+      💬 Tenho interesse
+    </a>
+  </div>
+</div>
+
+<!-- RESULTADOS -->
+<div class="modal-overlay" id="modal-resultados">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('resultados')">✕</button>
+    <div class="modal-eyebrow">Transformações reais</div>
+    <h2 class="modal-title">Resultados</h2>
+    <div class="modal-divider"></div>
+    <div class="results-grid" id="results-container">
+      <p class="no-results">Carregando resultados...</p>
+    </div>
+  </div>
+</div>
+
+<!-- CONTATO -->
+<div class="modal-overlay" id="modal-contato">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('contato')">✕</button>
+    <div class="modal-eyebrow">Vamos conversar</div>
+    <h2 class="modal-title">Contato</h2>
+    <div class="modal-divider"></div>
+    <div class="contact-block">
+      <div class="contact-icon">📲</div>
+      <p class="contact-text">Manda uma mensagem diretamente para o meu WhatsApp. Estou aqui para tirar suas dúvidas e ajudar você a começar!</p>
+      <a class="whats-link"
+         href="https://wa.me/5518997993412"
+         target="_blank" rel="noopener">
+        WhatsApp: (18) 99799-3412
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════
+//  STORAGE HELPERS (localStorage)
+// ═══════════════════════════════════════════════
+const DB = {
+  get: (k) => { try{ return JSON.parse(localStorage.getItem(k)||'null'); }catch{return null;} },
+  set: (k, v) => localStorage.setItem(k, JSON.stringify(v))
+};
+
+// ═══════════════════════════════════════════════
+//  MODAL
+// ═══════════════════════════════════════════════
+function openModal(id) {
+  document.getElementById('modal-' + id).classList.add('open');
+  document.body.style.overflow = 'hidden';
+  if (id === 'feedbacks') renderFeedbacks();
+  if (id === 'resultados') renderResults();
+}
+function closeModal(id) {
+  document.getElementById('modal-' + id).classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.querySelectorAll('.modal-overlay').forEach(el => {
+  el.addEventListener('click', function(e){ if(e.target === el) closeModal(el.id.replace('modal-','')) });
+});
+document.addEventListener('keydown', e => {
+  if(e.key==='Escape') document.querySelectorAll('.modal-overlay.open').forEach(el=>el.classList.remove('open'));
+});
+
+// ═══════════════════════════════════════════════
+//  FEEDBACKS
+// ═══════════════════════════════════════════════
+function renderFeedbacks() {
+  const data = DB.get('gabriel_feedbacks') || [];
+  const container = document.getElementById('feedbacks-container');
+  if (!data.length) {
+    container.innerHTML = '<p class="no-feedbacks">Ainda não há feedbacks cadastrados.</p>';
+    return;
+  }
+  container.innerHTML = data.map(f => `
+    <div class="feedback-card">
+      ${f.image ? `<img class="feedback-img" src="${f.image}" alt="Feedback de ${f.author}"/>` : ''}
+      <div class="feedback-stars">${'★'.repeat(f.stars||5)}</div>
+      <p class="feedback-text">"${f.text}"</p>
+      <div class="feedback-author">${f.author}</div>
+      <div class="feedback-date">${f.date||''}</div>
+    </div>
+  `).join('');
+}
+
+// ═══════════════════════════════════════════════
+//  RESULTADOS
+// ═══════════════════════════════════════════════
+function renderResults() {
+  const data = DB.get('gabriel_results') || [];
+  const container = document.getElementById('results-container');
+  if (!data.length) {
+    container.innerHTML = '<p class="no-results">Ainda não há resultados cadastrados.</p>';
+    return;
+  }
+  container.innerHTML = data.map(r => `
+    <div class="result-card">
+      <img class="result-img" src="${r.image}" alt="Resultado de ${r.name}"/>
+      <div class="result-caption">
+        <div class="result-name">${r.name}</div>
+        ${r.desc ? `<div>${r.desc}</div>` : ''}
+      </div>
+    </div>
+  `).join('');
+}
+</script>
+</body>
+</html>
